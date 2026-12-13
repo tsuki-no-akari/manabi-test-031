@@ -1,9 +1,11 @@
-name: Deploy Manabi Test
+name: Deploy Manabi
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
+    paths:
+      - 'manabi-release.zip'
 
 permissions:
   contents: read
@@ -20,9 +22,12 @@ jobs:
 
       - name: Extract ZIP
         run: |
+          unzip -t manabi-release.zip
           mkdir -p site
-          unzip -q manabi-test-031.zip -d site
+          unzip -q manabi-release.zip -d site
           test -f site/index.html
+          test -f site/app.js
+          test -f site/sw.js
 
       - uses: actions/configure-pages@v5
 
